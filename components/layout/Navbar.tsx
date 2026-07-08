@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { navLinks } from "@/data/nav";
 import { navbarVariants, staggerContainer, fadeUp } from "@/lib/animations";
@@ -38,13 +39,18 @@ export default function Navbar() {
           <motion.a
             href="#home"
             onClick={(e) => { e.preventDefault(); handleNav("#home"); }}
-            className="text-2xl font-black font-raleway tracking-tight group"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
+            className="flex items-center tracking-tight group"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <span className="text-black">D</span>
-            <span className="gradient-text-coral">RUSH</span>
-            <span className="text-black">TI</span>
+            <Image
+              src="/vta-logo.png"
+              alt="Vision Through Art"
+              width={160}
+              height={37}
+              priority
+              className="h-8 md:h-9 w-auto object-contain"
+            />
           </motion.a>
 
           {/* Desktop Nav */}

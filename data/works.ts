@@ -37,7 +37,7 @@ export const projects: Project[] = [
     id: "3",
     slug: "skybags-youth-campaign",
     title: "Skybags Youth Campaign",
-    category: "Social Media",
+    category: "Social Media Ads",
     description: "A Gen-Z targeted social media campaign for Skybags featuring bold typography and street culture aesthetics.",
     fullDescription:
       "Designed an entire social media campaign for Skybags targeting the 18-25 demographic. Used bold street-art inspired typography, vibrant color blocking, and dynamic compositions to create a feed that felt authentic and aspirational to young travelers.",
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     id: "4",
     slug: "nutralite-packaging",
     title: "Nutralite Packaging Redesign",
-    category: "Packaging",
+    category: "Packaging Design",
     description: "A clean, health-forward packaging redesign that communicates nutrition and naturalness at a glance.",
     fullDescription:
       "Redesigned the packaging for Nutralite's premium butter range. The new design uses clean white space, botanical illustration accents, and an earthy-yet-fresh color palette to communicate health and quality. The hierarchy was restructured to lead with nutrition benefits.",
@@ -151,8 +151,8 @@ export const projectCategories = [
   "All",
   "Branding",
   "Illustration",
-  "Packaging",
-  "Social Media",
+  "Packaging Design",
+  "Social Media Ads",
   "Web Banners",
   "YouTube Thumbnails",
   "Print Design",

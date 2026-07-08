@@ -18,8 +18,8 @@ export type ProjectCategory =
   | "All"
   | "Branding"
   | "Illustration"
-  | "Packaging"
-  | "Social Media"
+  | "Packaging Design"
+  | "Social Media Ads"
   | "Web Banners"
   | "YouTube Thumbnails"
   | "Print Design"
@@ -31,6 +31,7 @@ export interface Service {
   description: string;
   icon: string;
   gradient: string;
+  items?: string[];
 }
 
 export interface Brand {

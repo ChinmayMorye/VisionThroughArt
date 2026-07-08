@@ -1,5 +1,78 @@
 @import "tailwindcss";
 
+@theme {
+  --color-coral-50: #FEF2EF;
+  --color-coral-100: #FDE5DF;
+  --color-coral-200: #FBCBBF;
+  --color-coral-300: #F8A89A;
+  --color-coral-400: #F58A78;
+  --color-coral-500: #F26953;
+  --color-coral-600: #EE4427;
+  --color-coral-700: #CC2E12;
+  --color-coral-800: #9A230E;
+  --color-coral-900: #66170A;
+
+  --color-cyan-50: #E6F9FA;
+  --color-cyan-100: #C1F1F4;
+  --color-cyan-200: #83E3E9;
+  --color-cyan-300: #45D5DE;
+  --color-cyan-400: #1EC9D3;
+  --color-cyan-500: #0BBDC6;
+  --color-cyan-600: #0997A0;
+  --color-cyan-700: #077178;
+  --color-cyan-800: #054B50;
+  --color-cyan-900: #022528;
+
+  --font-quicksand: "Quicksand", sans-serif;
+  --font-raleway: "Raleway", sans-serif;
+  --font-sans: "Quicksand", sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-float-fast: float 4s ease-in-out infinite;
+  --animate-blob: blob 7s infinite;
+  --animate-blob-slow: blob 12s infinite;
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 25s linear infinite;
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-bounce-slow: bounce 3s infinite;
+  --animate-wiggle: wiggle 1s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes marquee-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+  }
+  @keyframes glow {
+    from { box-shadow: 0 0 10px rgba(11, 189, 198, 0.3); }
+    to { box-shadow: 0 0 30px rgba(11, 189, 198, 0.8), 0 0 60px rgba(11, 189, 198, 0.3); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+}
+
 @layer base {
   :root {
     --background: #ffffff;

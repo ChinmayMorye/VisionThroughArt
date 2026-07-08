@@ -92,24 +92,29 @@ export default function Services() {
                 </motion.div>
 
                 {/* Content */}
-                <div className="relative z-10">
-                  <h3 className="text-lg font-bold text-black mb-3 font-raleway group-hover:text-coral-600 transition-colors duration-300">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed font-quicksand">
-                    {service.description}
-                  </p>
-                </div>
+                <div className="relative z-10 flex flex-col h-full">
+                  <div className="mb-4">
+                    <h3 className="text-lg font-bold text-black mb-3 font-raleway group-hover:text-coral-600 transition-colors duration-300">
+                      {service.title}
+                    </h3>
+                    <p className="text-gray-500 text-sm leading-relaxed font-quicksand">
+                      {service.description}
+                    </p>
+                  </div>
 
-                {/* Arrow on hover */}
-                <motion.div
-                  className="relative z-10 mt-6 flex items-center text-coral-500 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  initial={{ x: -10 }}
-                  whileHover={{ x: 0 }}
-                >
-                  <span>Learn more</span>
-                  <span className="ml-2">→</span>
-                </motion.div>
+                  {service.items && (
+                    <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
+                      {service.items.map((item) => (
+                        <span
+                          key={item}
+                          className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-gray-50 text-gray-600 border border-gray-100 group-hover:bg-coral-50 group-hover:text-coral-650 group-hover:border-coral-100/60 transition-all duration-300 font-quicksand"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </motion.div>
             );
           })}

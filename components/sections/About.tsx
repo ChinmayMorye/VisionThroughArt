@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Quote } from "lucide-react";
-import { staggerContainer, fadeUp, fadeLeft, fadeRight, scaleIn } from "@/lib/animations";
-import BlobBackground from "@/components/ui/BlobBackground";
+import { Quote, Sparkles, Pencil, MousePointer } from "lucide-react";
+import { staggerContainer, fadeUp, fadeLeft } from "@/lib/animations";
 
 function SignatureSVG() {
   return (
@@ -35,227 +36,234 @@ function SignatureSVG() {
   );
 }
 
-const stats = [
-  { label: "Projects Completed", value: "50+", color: "bg-coral-500" },
-  { label: "Happy Clients", value: "15+", color: "bg-cyan-500" },
-  { label: "Years Experience", value: "3+", color: "bg-purple-500" },
-  { label: "Awards & Recognition", value: "5+", color: "bg-amber-500" },
-];
-
 export default function About() {
+  const [imageError, setImageError] = useState(false);
+
   return (
     <section
       id="about"
-      className="relative section-pad px-6 md:px-12 overflow-hidden bg-white"
+      className="relative section-pad px-6 md:px-12 overflow-hidden bg-white scroll-mt-24"
     >
-      <BlobBackground variant="section" />
+      {/* Background Geometric Accents */}
+      
+      {/* Dotted Grid */}
+      <div className="absolute top-20 left-12 w-48 h-48 opacity-10 pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(#0BBDC6 1.5px, transparent 1.5px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+      <div className="absolute bottom-20 right-12 w-48 h-48 opacity-10 pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(#F26953 1.5px, transparent 1.5px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+
+      {/* Outlined Circles */}
+      <motion.div
+        className="absolute top-1/4 left-1/3 w-16 h-16 rounded-full border border-dashed border-gray-200 pointer-events-none"
+        animate={{ y: [0, -12, 0], rotate: 360 }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute bottom-1/3 right-1/3 w-24 h-24 rounded-full border border-gray-200 pointer-events-none"
+        animate={{ y: [0, 15, 0], scale: [1, 1.05, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      {/* Transparent Outlined Triangle */}
+      <motion.div
+        className="absolute top-12 right-20 w-16 h-16 pointer-events-none opacity-25"
+        animate={{ rotate: 360, y: [0, -8, 0] }}
+        transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+      >
+        <svg viewBox="0 0 100 100" className="w-full h-full fill-none stroke-black stroke-1">
+          <polygon points="50,15 90,85 10,85" />
+        </svg>
+      </motion.div>
+
+      {/* Abstract Lines / Bezier Curve */}
+      <motion.div
+        className="absolute bottom-1/4 left-1/4 w-32 h-16 pointer-events-none opacity-15"
+        animate={{ y: [0, -10, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <svg viewBox="0 0 100 40" className="w-full h-full stroke-coral-500 fill-none" strokeWidth="1.5">
+          <path d="M0,20 C30,0 70,40 100,20" />
+        </svg>
+      </motion.div>
+
+      {/* Soft Cyan Glow Blobs */}
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-cyan-100/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-12 right-1/4 w-80 h-80 bg-coral-100/5 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Tiny Coral & Cyan Accents (Floating Sparkles, Cursor, Pencil) */}
+      <motion.div
+        className="absolute top-1/3 left-12 text-coral-400 opacity-35 pointer-events-none"
+        animate={{ y: [-10, 10, -10], rotate: 15 }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <Sparkles size={24} />
+      </motion.div>
+
+      <motion.div
+        className="absolute bottom-1/3 right-16 text-cyan-400 opacity-30 pointer-events-none"
+        animate={{ x: [-8, 8, -8], y: [-8, 8, -8], rotate: -15 }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <Pencil size={20} />
+      </motion.div>
+
+      <motion.div
+        className="absolute top-16 left-1/2 text-gray-300 opacity-25 pointer-events-none"
+        animate={{ x: [0, 12, 0], y: [0, 6, 0] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <MousePointer size={22} className="rotate-[75deg]" />
+      </motion.div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section header */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="text-center mb-20"
-        >
-          <motion.p
-            variants={fadeUp}
-            className="text-coral-500 font-bold text-sm uppercase tracking-[4px] mb-4"
-          >
-            The Person Behind The Pixels
-          </motion.p>
-          <motion.h2
-            variants={fadeUp}
-            className="text-5xl md:text-6xl lg:text-7xl font-black font-raleway leading-none text-black"
-          >
-            Who Am I?{" "}
-            <span className="gradient-text-coral block md:inline">A Designer.</span>
-          </motion.h2>
-          <motion.p
-            variants={fadeUp}
-            className="text-2xl md:text-3xl font-bold text-gray-400 mt-4 font-raleway"
-          >
-            What Do I Want?{" "}
-            <span className="gradient-text-cyan">Good Coffee. ☕</span>
-          </motion.p>
-        </motion.div>
-
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Left: Profile image area */}
+          
+          {/* Left Column: Photo Area */}
           <motion.div
             variants={fadeLeft}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="relative flex flex-col items-center"
+            className="relative flex flex-col items-center justify-center lg:sticky lg:top-24"
           >
-            {/* Profile image placeholder with stylized design */}
-            <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto">
-              {/* Decorative rings */}
+            {/* Circular Photo Frame Container */}
+            <motion.div 
+              className="relative w-72 h-72 md:w-80 md:h-80 lg:w-[350px] lg:h-[350px] flex items-center justify-center"
+              whileHover={{ scale: 1.03 }}
+              animate={{ y: [-6, 6, -6] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              {/* Double outlines with floating rotation */}
               <motion.div
-                className="absolute inset-0 rounded-full border-2 border-dashed border-coral-200"
+                className="absolute inset-0 rounded-full border-2 border-dashed border-coral-500/40"
                 animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              />
-              <motion.div
-                className="absolute inset-4 rounded-full border-2 border-dashed border-cyan-200"
-                animate={{ rotate: -360 }}
                 transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
               />
-
-              {/* Profile image circle */}
-              <div className="absolute inset-8 rounded-full overflow-hidden bg-gradient-to-br from-coral-100 to-cyan-100 flex items-center justify-center shadow-2xl">
-                <div className="relative w-full h-full bg-gradient-to-br from-coral-200 via-pink-100 to-cyan-200 flex items-center justify-center">
-                  {/* Stylized avatar illustration */}
-                  <svg viewBox="0 0 200 220" className="w-full h-full" fill="none">
-                    {/* Background gradient */}
-                    <defs>
-                      <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#FEE2DA" />
-                        <stop offset="100%" stopColor="#E0F9FA" />
-                      </linearGradient>
-                    </defs>
-                    <rect width="200" height="220" fill="url(#avatarBg)" />
-                    {/* Body/torso */}
-                    <ellipse cx="100" cy="200" rx="55" ry="40" fill="#F26953" />
-                    {/* Neck */}
-                    <rect x="88" y="155" width="24" height="25" rx="4" fill="#FDDBB4" />
-                    {/* Head */}
-                    <ellipse cx="100" cy="145" rx="38" ry="42" fill="#FDDBB4" />
-                    {/* Hair */}
-                    <ellipse cx="100" cy="118" rx="40" ry="22" fill="#3D1F00" />
-                    <path d="M62 130 Q55 160 65 180" stroke="#3D1F00" strokeWidth="12" strokeLinecap="round" fill="none" />
-                    <path d="M138 130 Q145 160 135 180" stroke="#3D1F00" strokeWidth="12" strokeLinecap="round" fill="none" />
-                    {/* Eyes */}
-                    <ellipse cx="87" cy="148" rx="6" ry="7" fill="#3D1F00" />
-                    <ellipse cx="113" cy="148" rx="6" ry="7" fill="#3D1F00" />
-                    <circle cx="90" cy="146" r="2" fill="white" />
-                    <circle cx="116" cy="146" r="2" fill="white" />
-                    {/* Eyebrows */}
-                    <path d="M80 140 Q87 137 94 140" stroke="#3D1F00" strokeWidth="2" strokeLinecap="round" fill="none" />
-                    <path d="M106 140 Q113 137 120 140" stroke="#3D1F00" strokeWidth="2" strokeLinecap="round" fill="none" />
-                    {/* Smile */}
-                    <path d="M89 163 Q100 172 111 163" stroke="#D4836A" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-                    {/* Blush */}
-                    <ellipse cx="78" cy="160" rx="9" ry="5" fill="#F26953" opacity="0.3" />
-                    <ellipse cx="122" cy="160" rx="9" ry="5" fill="#F26953" opacity="0.3" />
-                    {/* Art tools in hand */}
-                    <rect x="55" y="178" width="4" height="35" rx="2" fill="#F26953" transform="rotate(-15 55 178)" />
-                    <rect x="53" y="175" width="8" height="6" rx="1" fill="#2D2D2D" transform="rotate(-15 53 175)" />
-                  </svg>
-                </div>
+              <motion.div
+                className="absolute inset-3 rounded-full border-2 border-cyan-500/30"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              />
+              
+              {/* Photo circle frame */}
+              <div className="absolute inset-6 rounded-full overflow-hidden bg-white shadow-[0_15px_45px_rgba(0,0,0,0.08)] border-4 border-white">
+                <Image
+                  src="/drushti-photo.jpg"
+                  alt="Drushti Morye"
+                  fill
+                  className="object-cover transition-transform duration-500 hover:scale-105"
+                  onError={() => setImageError(true)}
+                  style={{ display: imageError ? 'none' : 'block' }}
+                />
+                
+                {imageError && (
+                  <div className="absolute inset-0 bg-gradient-to-br from-coral-50 via-white to-cyan-50 flex flex-col items-center justify-center text-center p-6 select-none">
+                    <span className="text-6xl font-black font-raleway tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-coral-500 to-cyan-500">DM</span>
+                    <span className="text-xs font-bold font-raleway text-gray-400 mt-2 uppercase tracking-widest">Vision Through Art</span>
+                  </div>
+                )}
               </div>
-
-              {/* Floating emoji badges */}
-              <motion.div
-                className="absolute top-2 right-0 bg-white rounded-xl shadow-lg p-2 text-xl"
-                animate={{ y: [-4, 4, -4], rotate: [-5, 5, -5] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                🎨
-              </motion.div>
-              <motion.div
-                className="absolute bottom-4 left-0 bg-white rounded-xl shadow-lg p-2 text-xl"
-                animate={{ y: [4, -4, 4], rotate: [5, -5, 5] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              >
-                ✏️
-              </motion.div>
-            </div>
+            </motion.div>
 
             {/* Signature */}
             <motion.div
-              className="mt-8 flex flex-col items-center gap-2"
+              className="mt-8 flex flex-col items-center gap-1.5"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
+              transition={{ delay: 0.3 }}
             >
               <SignatureSVG />
-              <p className="text-xs text-gray-400 font-semibold tracking-wider uppercase">Drushti Morye</p>
-            </motion.div>
-
-            {/* Experience badge */}
-            <motion.div
-              className="mt-6 bg-gradient-to-br from-coral-500 to-coral-600 text-white rounded-2xl p-4 text-center shadow-xl shadow-coral-500/30"
-              whileHover={{ scale: 1.05, rotate: -2 }}
-              transition={{ duration: 0.3 }}
-            >
-              <p className="text-3xl font-black font-raleway">3+</p>
-              <p className="text-xs font-semibold uppercase tracking-wider opacity-90">Years of Design</p>
+              <p className="text-[10px] text-gray-400 font-bold tracking-widest uppercase">Drushti Morye</p>
             </motion.div>
           </motion.div>
 
-          {/* Right: Content */}
+          {/* Right Column: Content */}
           <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="flex flex-col gap-8"
+            className="flex flex-col gap-8 md:gap-10"
           >
-            {/* Quote */}
+            {/* Header */}
+            <div className="flex flex-col gap-3 text-center lg:text-left">
+              <span className="text-coral-500 font-bold text-xs uppercase tracking-[4px] leading-none">
+                THE PERSON BEHIND THE PIXELS
+              </span>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black font-raleway leading-tight text-black">
+                Who Am I? <span className="text-coral-500 block sm:inline">A Designer.</span>
+              </h2>
+              <h3 className="text-xl md:text-2xl font-bold font-raleway text-gray-500">
+                What Do I Want? <span className="text-cyan-500">Good Coffee. ☕</span>
+              </h3>
+            </div>
+
+            {/* Glass Quote Card */}
             <motion.div
               variants={fadeUp}
-              className="relative bg-gradient-to-br from-gray-50 to-white border border-gray-100 rounded-3xl p-8 shadow-sm"
+              className="relative bg-white/80 backdrop-blur-md border border-cyan-100 rounded-3xl p-6 md:p-8 shadow-[0_20px_50px_rgba(11,189,196,0.06)] overflow-hidden"
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.3 }}
             >
-              <Quote className="text-coral-200 absolute top-6 left-6" size={32} />
-              <p className="text-gray-700 text-lg leading-relaxed pl-8 font-quicksand italic">
-                Design is not just what it looks like — design is how it{" "}
-                <span className="text-coral-500 font-bold not-italic">feels.</span>
+              <div className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-cyan-100/30 blur-xl pointer-events-none" />
+              
+              <div className="flex gap-4 items-start">
+                <Quote className="text-cyan-500 shrink-0 mt-1" size={24} />
+                <p className="text-gray-700 text-base md:text-lg leading-relaxed font-quicksand italic">
+                  Design is not just what it looks like — design is how it <span className="font-bold text-black not-italic">feels.</span>
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Bio with Highlights */}
+            <motion.div 
+              variants={fadeUp} 
+              className="text-gray-700 text-lg leading-relaxed font-quicksand space-y-6 max-w-2xl text-center lg:text-left"
+            >
+              <p>
+                Hi, I'm <span className="font-bold text-black">Drushti Morye</span> — a BFA Applied Art graduate 
+                with a passion for turning ideas into memorable designs. I create everything from digital 
+                <span className="font-bold text-coral-500"> Branding </span> and 
+                <span className="font-bold text-cyan-500"> Illustration </span> to packaging, murals, and handcrafted artwork.
+              </p>
+              <p>
+                I'm naturally curious, detail-focused, and love experimenting with different styles. 
+                By combining creativity, strategy, and a user-first mindset, I design visuals that excel in 
+                <span className="font-bold text-coral-500"> Visual Storytelling</span>, 
+                <span className="font-bold text-cyan-500"> Spark Emotions</span>, and help brands 
+                <span className="font-bold text-coral-500"> Stand Out</span>.
               </p>
             </motion.div>
 
-            {/* Bio */}
-            <motion.div variants={fadeUp} className="space-y-4">
-              <p className="text-gray-700 text-lg leading-relaxed font-quicksand">
-                Hi, I&apos;m <span className="font-bold text-black">Drushti Morye</span> — a BFA Applied Art graduate
-                with a passion for turning ideas into memorable designs. I create everything from digital branding
-                and illustrations to packaging, murals, and handcrafted artwork.
-              </p>
-              <p className="text-gray-600 leading-relaxed font-quicksand">
-                I&apos;m naturally curious, detail-focused, and love experimenting with different styles.
-                By combining creativity, strategy, and a user-first mindset, I design visuals that
-                <span className="font-bold text-coral-500"> tell stories</span>,
-                <span className="font-bold text-cyan-500"> spark emotions</span>, and
-                <span className="font-bold text-purple-500"> help brands stand out</span>.
-              </p>
-            </motion.div>
-
-            {/* Skills tags */}
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-2">
+            {/* Skill Tags */}
+            <motion.div 
+              variants={staggerContainer}
+              className="flex flex-wrap gap-3 pt-4 justify-center lg:justify-start"
+            >
               {[
-                "Branding", "Typography", "Illustration", "UI Design",
-                "Packaging", "Art Direction", "Visual Storytelling",
+                "Branding", "Typography", "Illustration", "UI Design", 
+                "Packaging", "Creative Direction", "Visual Storytelling"
               ].map((skill) => (
-                <span
+                <motion.span
                   key={skill}
-                  className="bg-white border border-gray-200 text-gray-700 text-sm font-semibold px-4 py-1.5 rounded-full hover:border-coral-400 hover:text-coral-500 transition-all duration-200 shadow-sm"
+                  variants={fadeUp}
+                  className="bg-white border-2 border-black text-black text-xs md:text-sm font-black px-5 py-2.5 rounded-full hover:bg-coral-500 hover:text-white hover:border-coral-500 transition-all duration-300 shadow-sm cursor-default select-none inline-block"
                 >
                   {skill}
-                </span>
-              ))}
-            </motion.div>
-
-            {/* Stats grid */}
-            <motion.div variants={fadeUp} className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {stats.map((stat) => (
-                <motion.div
-                  key={stat.label}
-                  className="bg-white border border-gray-100 rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-all duration-300"
-                  whileHover={{ y: -4, scale: 1.02 }}
-                >
-                  <p className={`text-3xl font-black font-raleway gradient-text-coral`}>
-                    {stat.value}
-                  </p>
-                  <p className="text-xs text-gray-500 font-semibold mt-1 leading-tight">
-                    {stat.label}
-                  </p>
-                </motion.div>
+                </motion.span>
               ))}
             </motion.div>
           </motion.div>
+
         </div>
       </div>
     </section>
