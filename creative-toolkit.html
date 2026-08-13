@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Creative Toolkit — 3D Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Raleway:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════════════════
+   TOKENS & RESET
+══════════════════════════════════════════════════════ */
+:root{
+  --coral:      #F26953;
+  --coral2:     #FF8B72;
+  --cyan:       #0BBDC6;
+  --cyan2:      #00E5F0;
+  --navy:       #0D1B2A;
+  --ink:        #111827;
+  --muted:      #6B7280;
+  --white:      #FFFFFF;
+  --card-r:     26px;
+  --tile-r:     20px;
+  /* spring state */
+  --tx:0; --ty:0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Quicksand',sans-serif;
+  background:#F7F5F3;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ══════════════════════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════════════════════ */
+/* Entrance */
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(40px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+@keyframes flip3Din{
+  from{opacity:0;transform:perspective(900px) rotateY(-80deg) translateZ(-60px)}
+  to  {opacity:1;transform:perspective(900px) rotateY(0deg)   translateZ(0)}
+}
+@keyframes tileIn{
+  from{opacity:0;transform:translateY(20px) scale(.8) rotateX(30deg)}
+  to  {opacity:1;transform:translateY(0)   scale(1)  rotateX(0deg)}
+}
+@keyframes headerIn{
+  from{opacity:0;transform:translateY(-30px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+
+/* Continuous floating — different axes for 3D depth feel */
+@keyframes float3A{0%,100%{transform:translate3d(0,0,0) rotateX(0) rotateZ(0)}
+  33%{transform:translate3d(0,-16px,10px) rotateX(4deg) rotateZ(1deg)}
+  66%{transform:translate3d(4px,-8px,-5px) rotateX(-2deg) rotateZ(-1deg)}}
+@keyframes float3B{0%,100%{transform:translate3d(0,0,0) rotateY(0) rotateZ(0)}
+  40%{transform:translate3d(-6px,-14px,8px) rotateY(5deg) rotateZ(-2deg)}
+  70%{transform:translate3d(4px,-6px,-4px) rotateY(-3deg) rotateZ(1.5deg)}}
+@keyframes float3C{0%,100%{transform:translate3d(0,0,0) rotateX(0)}
+  50%{transform:translate3d(0,-10px,12px) rotateX(6deg)}}
+@keyframes float3D{0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-13px,0)}}
+
+/* Aurora shimmer sweep */
+@keyframes aurora{
+  0%  {background-position:-200% center}
+  100%{background-position:300%  center}
+}
+
+/* Pulse sparkle */
+@keyframes sparkle{
+  0%,100%{opacity:.2;transform:scale(.9) rotate(0deg)}
+  50%    {opacity:.7;transform:scale(1.7) rotate(35deg)}
+}
+
+/* Glow ring */
+@keyframes ringPulse{
+  0%,100%{opacity:.5;transform:scale(1)}
+  50%    {opacity:.9;transform:scale(1.1)}
+}
+
+/* ══════════════════════════════════════════════════════
+   SECTION SHELL
+══════════════════════════════════════════════════════ */
+.tk{
+  position:relative;
+  min-height:100vh;
+  padding:100px 36px 110px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  /* Cinematic studio gradient background */
+  background:
+    radial-gradient(ellipse 90% 70% at 10% 20%,  rgba(242,105,83,.10) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 90% 10%,  rgba(11,189,198,.09) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 80% at 50% 100%, rgba(11,189,198,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 0% 80%,   rgba(242,105,83,.07) 0%, transparent 55%),
+    linear-gradient(160deg, #fdfcfb 0%, #f7f5f3 40%, #f4f6f9 100%);
+}
+
+/* ── Large organic blobs (parallax layer 1 = slowest) ── */
+.blobs{position:absolute;inset:0;pointer-events:none;z-index:0;will-change:transform;transition:transform .1s linear}
+.blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.b1{width:580px;height:580px;top:-140px;left:-200px;
+  background:radial-gradient(ellipse,rgba(242,105,83,.18) 0%,rgba(242,105,83,.07) 45%,transparent 72%);
+  border-radius:62% 38% 56% 44%/44% 58% 42% 56%}
+.b2{width:520px;height:520px;top:-90px;right:-170px;
+  background:radial-gradient(ellipse,rgba(11,189,198,.15) 0%,rgba(11,189,198,.06) 45%,transparent 72%);
+  border-radius:44% 56% 38% 62%/56% 42% 58% 44%}
+.b3{width:420px;height:420px;bottom:-110px;left:-90px;
+  background:radial-gradient(ellipse,rgba(242,105,83,.10) 0%,rgba(242,105,83,.04) 55%,transparent 76%);
+  border-radius:50% 50% 38% 62%/62% 44% 56% 38%}
+.b4{width:400px;height:400px;bottom:-90px;right:-110px;
+  background:radial-gradient(ellipse,rgba(11,189,198,.12) 0%,rgba(11,189,198,.04) 55%,transparent 76%);
+  border-radius:56% 44% 62% 38%/38% 62% 44% 56%}
+
+/* ══════════════════════════════════════════════════════
+   DECORATIVE ELEMENTS — parallax layer 2
+══════════════════════════════════════════════════════ */
+.decors{position:absolute;inset:0;pointer-events:none;z-index:1;will-change:transform;transition:transform .08s linear}
+.dc{position:absolute}
+.dc-bez{left:2%;top:28%;animation:float3A 9s ease-in-out infinite}
+.dc-pen{right:2%;top:12%;animation:float3B 10s ease-in-out infinite 1.2s}
+.dc-sw{left:-4px;bottom:13%;animation:float3A 11s ease-in-out infinite .5s}
+.dc-rul{right:7%;bottom:9%;animation:float3B 12s ease-in-out infinite 2s}
+.dc-arc{right:5.5%;top:42%;animation:float3C 9s ease-in-out infinite .9s}
+.dc-img{right:1%;bottom:19%;animation:float3B 8s ease-in-out infinite .7s}
+.dc-cur{left:11%;top:45%;animation:float3D 12s ease-in-out infinite}
+.dc-gtr{top:6%;right:19%;width:148px;height:148px;
+  background-image:radial-gradient(var(--cyan) 1.8px,transparent 1.8px);
+  background-size:18px 18px;opacity:.16}
+.dc-gbl{bottom:8%;left:14%;width:124px;height:124px;
+  background-image:radial-gradient(var(--coral) 1.6px,transparent 1.6px);
+  background-size:18px 18px;opacity:.13}
+.dc-cTL{left:7%;top:12%;animation:float3D 8s ease-in-out infinite}
+.dc-cTR{right:13%;top:7%;animation:float3D 10s ease-in-out infinite 1.6s}
+.dc-plus{position:absolute;animation:float3D 5s ease-in-out infinite}
+.dc-sp{position:absolute;animation:sparkle 4s ease-in-out infinite}
+
+/* ══════════════════════════════════════════════════════
+   INNER
+══════════════════════════════════════════════════════ */
+.inner{
+  position:relative;z-index:3;
+  width:100%;max-width:980px;
+  /* parallax layer 3 = fastest */
+  will-change:transform;
+  transition:transform .06s linear;
+}
+
+/* ══════════════════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════════════════ */
+.hdr{
+  text-align:center;margin-bottom:60px;
+  animation:headerIn .8s cubic-bezier(.22,1,.36,1) .05s both
+}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px}
+.eye-d{width:10px;height:10px;background:var(--coral);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)}
+.eye-t{
+  font-family:'Raleway',sans-serif;font-size:11px;font-weight:900;
+  letter-spacing:5.5px;text-transform:uppercase;color:var(--coral);
+  text-shadow:0 0 20px rgba(242,105,83,.4)
+}
+.h2{
+  font-family:'Raleway',sans-serif;
+  font-size:clamp(46px,6.5vw,72px);
+  font-weight:900;line-height:1.08;margin-bottom:16px;
+  letter-spacing:-1.5px;
+}
+.h2-blk{color:var(--ink)}
+.h2-cyn{
+  background:linear-gradient(135deg,#0BBDC6 0%,#00E5F0 40%,#0BBDC6 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:aurora 4s linear infinite;
+}
+.uline{
+  width:88px;height:4px;border-radius:99px;
+  background:linear-gradient(90deg,var(--coral),var(--cyan));
+  margin:0 auto 22px;
+  box-shadow:0 2px 16px rgba(242,105,83,.35)
+}
+.sub{
+  font-size:clamp(15px,1.8vw,18px);color:var(--muted);
+  line-height:1.7;max-width:510px;margin:0 auto;
+  font-weight:500;
+}
+
+/* ══════════════════════════════════════════════════════
+   3D GRID SCENE
+══════════════════════════════════════════════════════ */
+.scene{
+  perspective:1600px;
+  perspective-origin:50% 40%;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  transform-style:preserve-3d;
+}
+
+/* ══════════════════════════════════════════════════════
+   CATEGORY CARD — 3D
+══════════════════════════════════════════════════════ */
+.card{
+  position:relative;
+  border-radius:var(--card-r);
+  padding:30px 30px 34px;
+  display:flex;flex-direction:column;gap:24px;
+  transform-style:preserve-3d;
+  will-change:transform;
+  opacity:0;
+  /* multi-layer border */
+  border:1.5px solid transparent;
+  cursor:default;
+  /* 3D depth shadow */
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 8px 32px rgba(0,0,0,.07),
+    0 2px 6px rgba(0,0,0,.05),
+    0 32px 64px rgba(0,0,0,.03);
+}
+.card.on{animation:flip3Din .75s cubic-bezier(.22,1,.36,1) both}
+
+/* Card background — layered glassmorphism */
+.card::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;z-index:0;
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+.card[data-a="c"]::before{
+  background:linear-gradient(145deg,rgba(255,255,255,.97) 0%,rgba(255,248,245,.92) 60%,rgba(254,240,236,.88) 100%);
+  border-color:rgba(242,105,83,.20);
+}
+.card[data-a="t"]::before{
+  background:linear-gradient(145deg,rgba(255,255,255,.97) 0%,rgba(244,252,253,.92) 60%,rgba(235,250,251,.88) 100%);
+  border-color:rgba(11,189,198,.20);
+}
+.card[data-a="c"]{border-color:rgba(242,105,83,.20)}
+.card[data-a="t"]{border-color:rgba(11,189,198,.20)}
+
+/* Aurora shimmer overlay — slides on hover */
+.card::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;z-index:1;
+  background:linear-gradient(105deg,
+    transparent 20%,
+    rgba(255,255,255,.55) 40%,
+    rgba(255,255,255,.3) 50%,
+    transparent 70%);
+  background-size:300% 100%;
+  background-position:200% center;
+  opacity:0;
+  transition:opacity .3s;
+  pointer-events:none;
+}
+.card:hover::after{
+  opacity:1;
+  animation:aurora .7s ease-out forwards;
+}
+
+/* Card edge highlight (3D lighting illusion) */
+.card-shine{
+  position:absolute;inset:0;border-radius:inherit;z-index:2;
+  background:linear-gradient(145deg,rgba(255,255,255,.6) 0%,transparent 50%);
+  pointer-events:none;
+}
+
+/* ── Card Header ── */
+.ch{position:relative;z-index:3;display:flex;align-items:center;gap:12px}
+.pill{
+  width:42px;height:42px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.06);
+  transform:translateZ(8px);
+}
+.pill[data-a="c"]{background:linear-gradient(135deg,rgba(255,126,103,.14),rgba(242,105,83,.08));border:1px solid rgba(242,105,83,.25)}
+.pill[data-a="t"]{background:linear-gradient(135deg,rgba(0,229,240,.12),rgba(11,189,198,.07));border:1px solid rgba(11,189,198,.25)}
+.clr{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.cl{
+  font-family:'Raleway',sans-serif;font-size:13px;font-weight:900;
+  letter-spacing:2.8px;text-transform:uppercase;white-space:nowrap;
+  transform:translateZ(6px);display:block;
+}
+.cl[data-a="c"]{color:var(--coral);text-shadow:0 2px 12px rgba(242,105,83,.30)}
+.cl[data-a="t"]{color:var(--cyan); text-shadow:0 2px 12px rgba(11,189,198,.28)}
+.cdiv{flex:1;height:1.5px;border-radius:99px}
+.cdiv[data-a="c"]{background:linear-gradient(90deg,rgba(242,105,83,.55),transparent)}
+.cdiv[data-a="t"]{background:linear-gradient(90deg,rgba(11,189,198,.55),transparent)}
+.cdot{
+  width:10px;height:10px;border-radius:50%;flex-shrink:0;
+  box-shadow:0 0 10px currentColor;
+}
+.cdot[data-a="c"]{background:var(--coral);color:var(--coral)}
+.cdot[data-a="t"]{background:var(--cyan);color:var(--cyan)}
+
+/* ── Tools Row ── */
+.tools{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+
+/* ══════════════════════════════════════════════════════
+   TOOL TILE — magnetic 3D
+══════════════════════════════════════════════════════ */
+.tool{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  cursor:pointer;opacity:0;
+  transform-style:preserve-3d;
+  transition:transform .3s cubic-bezier(.22,1,.36,1);
+}
+.tool.on{animation:tileIn .55s cubic-bezier(.22,1,.36,1) both}
+
+/* Glow ring behind tile */
+.tile-wrap{position:relative;display:flex;justify-content:center}
+.tile-ring{
+  position:absolute;
+  width:90px;height:90px;
+  border-radius:22px;
+  opacity:0;
+  transition:opacity .3s;
+  filter:blur(10px);
+  transform:translateY(8px) scale(.85);
+  transition:opacity .3s,transform .3s;
+}
+.tool[data-a="c"] .tile-ring{background:radial-gradient(circle,rgba(242,105,83,.55),transparent 70%)}
+.tool[data-a="t"] .tile-ring{background:radial-gradient(circle,rgba(11,189,198,.50),transparent 70%)}
+.tool:hover .tile-ring{opacity:1;transform:translateY(12px) scale(1);animation:ringPulse 1.5s ease-in-out infinite}
+
+/* Tile surface */
+.tile{
+  width:88px;height:88px;
+  border-radius:var(--tile-r);
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  padding:11px;
+  position:relative;z-index:1;
+  border:1.5px solid rgba(0,0,0,.058);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,1) inset,
+    0 3px 12px rgba(0,0,0,.08),
+    0 1px 3px rgba(0,0,0,.05);
+  transition:
+    box-shadow .3s ease,
+    border-color .3s ease,
+    transform .3s cubic-bezier(.22,1,.36,1);
+  transform-style:preserve-3d;
+  transform:translateZ(0);
+}
+.tile svg{width:100%;height:100%;display:block}
+
+.tool:hover .tile{
+  transform:translateZ(18px) translateY(-8px) scale(1.09);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,1) inset,
+    0 20px 40px rgba(0,0,0,.14),
+    0 8px 16px rgba(0,0,0,.10);
+}
+.tool[data-a="c"]:hover .tile{
+  border-color:rgba(242,105,83,.42);
+  box-shadow:0 1px 0 #fff inset,0 20px 40px rgba(242,105,83,.26),0 8px 16px rgba(242,105,83,.16);
+}
+.tool[data-a="t"]:hover .tile{
+  border-color:rgba(11,189,198,.42);
+  box-shadow:0 1px 0 #fff inset,0 20px 40px rgba(11,189,198,.24),0 8px 16px rgba(11,189,198,.14);
+}
+
+/* Tile shine */
+.tile::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(145deg,rgba(255,255,255,.8) 0%,transparent 55%);
+  pointer-events:none;z-index:2;
+}
+
+.tlbl{
+  font-size:11.5px;font-weight:700;
+  text-align:center;color:#9CA3AF;
+  max-width:86px;line-height:1.35;
+  transition:color .2s;
+  transform:translateZ(4px);
+}
+.tool:hover .tlbl{color:var(--ink)}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════ */
+@media(max-width:700px){
+  .grid{grid-template-columns:1fr}
+  .dc-pen,.dc-bez,.dc-sw,.dc-rul,.dc-arc,.dc-img,.dc-cur{display:none}
+  .tk{padding:64px 18px 80px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<section class="tk" id="toolkit">
+
+<!-- ── Parallax blob layer ── -->
+<div class="blobs" id="blobs">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     DECORATIVE ELEMENTS
+══════════════════════════════════════════════════ -->
+<div class="decors" id="decors">
+
+<!-- Bezier pen tool -->
+<div class="dc dc-bez">
+  <svg width="116" height="116" viewBox="0 0 116 116" fill="none" opacity=".62">
+    <defs><filter id="fs"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#F26953" flood-opacity=".22"/></filter></defs>
+    <g filter="url(#fs)">
+      <path d="M20 96C20 36 96 36 96 96" stroke="#F26953" stroke-width="2.4" fill="none" stroke-dasharray="6 5"/>
+      <line x1="20" y1="96" x2="20" y2="36" stroke="#F26953" stroke-width="1.5" opacity=".4"/>
+      <line x1="96" y1="96" x2="96" y2="36" stroke="#F26953" stroke-width="1.5" opacity=".4"/>
+      <rect x="14" y="30" width="12" height="12" rx="3" fill="white" stroke="#F26953" stroke-width="2.2"/>
+      <rect x="90" y="30" width="12" height="12" rx="3" fill="white" stroke="#F26953" stroke-width="2.2"/>
+      <polygon points="20,89 27,96 20,103 13,96" fill="#F26953"/>
+      <polygon points="96,89 103,96 96,103 89,96" fill="#F26953"/>
+      <polygon points="62,50 72,64 62,78 52,64" fill="#F26953" opacity=".78"/>
+      <line x1="62" y1="50" x2="62" y2="39" stroke="#F26953" stroke-width="2"/>
+      <circle cx="62" cy="36" r="4" fill="#F26953" opacity=".45"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Pencil -->
+<div class="dc dc-pen" style="transform-origin:center;transform:rotate(-17deg)">
+  <svg width="44" height="204" viewBox="0 0 44 204" fill="none" opacity=".82">
+    <defs><filter id="fp"><feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#0" flood-opacity=".15"/></filter></defs>
+    <g filter="url(#fp)">
+      <rect x="12" y="14" width="20" height="134" rx="4" fill="#FFC947"/>
+      <rect x="12" y="134" width="20" height="10" fill="#E8A020"/>
+      <polygon points="12,144 22,174 32,144" fill="#D4A574"/>
+      <polygon points="17,144 22,174 27,144" fill="#555"/>
+      <rect x="12" y="8" width="20" height="8" rx="2" fill="#999"/>
+      <rect x="12" y="2" width="20" height="8" rx="3" fill="#F2A1A1"/>
+      <line x1="12" y1="36" x2="32" y2="36" stroke="#E8A020" stroke-width="1.8"/>
+      <line x1="12" y1="50" x2="32" y2="50" stroke="#E8A020" stroke-width="1.8"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Color swatches + stylus -->
+<div class="dc dc-sw">
+  <svg width="105" height="115" viewBox="0 0 105 115" fill="none" opacity=".84">
+    <defs><filter id="fsw"><feDropShadow dx="2" dy="4" stdDeviation="5" flood-color="#0" flood-opacity=".14"/></filter></defs>
+    <g filter="url(#fsw)">
+      <rect x="32" y="10" width="28" height="68" rx="5.5" fill="#F26953" transform="rotate(-24 46 108)" opacity=".92"/>
+      <rect x="32" y="10" width="28" height="68" rx="5.5" fill="#FF9A6C" transform="rotate(-10 46 108)" opacity=".92"/>
+      <rect x="32" y="10" width="28" height="68" rx="5.5" fill="#FFD166" transform="rotate(4 46 108)"  opacity=".92"/>
+      <rect x="32" y="10" width="28" height="68" rx="5.5" fill="#0BBDC6" transform="rotate(18 46 108)" opacity=".92"/>
+      <rect x="32" y="10" width="28" height="68" rx="5.5" fill="#7B61FF" transform="rotate(32 46 108)" opacity=".92"/>
+      <circle cx="46" cy="104" r="10" fill="#1A1A1A"/>
+      <rect x="40" y="82" width="12" height="48" rx="3" fill="#222" transform="rotate(-16 46 108)"/>
+      <polygon points="43,120 46,136 49,120" fill="#555" transform="rotate(-16 46 108)"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Ruler -->
+<div class="dc dc-rul" style="transform:rotate(10deg)">
+  <svg width="170" height="38" viewBox="0 0 170 38" fill="none" opacity=".58">
+    <defs><filter id="fr"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0BBDC6" flood-opacity=".18"/></filter></defs>
+    <g filter="url(#fr)">
+      <rect x="1" y="1" width="168" height="36" rx="5" fill="white" stroke="#0BBDC6" stroke-width="1.8"/>
+      <line x1="14" y1="1" x2="14" y2="21" stroke="#0BBDC6" stroke-width="1.4"/>
+      <line x1="28" y1="1" x2="28" y2="13" stroke="#0BBDC6" stroke-width="1.3"/>
+      <line x1="42" y1="1" x2="42" y2="21" stroke="#0BBDC6" stroke-width="1.4"/>
+      <line x1="56" y1="1" x2="56" y2="13" stroke="#0BBDC6" stroke-width="1.3"/>
+      <line x1="70" y1="1" x2="70" y2="21" stroke="#0BBDC6" stroke-width="1.4"/>
+      <line x1="84" y1="1" x2="84" y2="13" stroke="#0BBDC6" stroke-width="1.3"/>
+      <line x1="98" y1="1" x2="98" y2="21" stroke="#0BBDC6" stroke-width="1.4"/>
+      <line x1="112" y1="1" x2="112" y2="13" stroke="#0BBDC6" stroke-width="1.3"/>
+      <line x1="126" y1="1" x2="126" y2="21" stroke="#0BBDC6" stroke-width="1.4"/>
+      <line x1="140" y1="1" x2="140" y2="13" stroke="#0BBDC6" stroke-width="1.3"/>
+      <line x1="154" y1="1" x2="154" y2="21" stroke="#0BBDC6" stroke-width="1.4"/>
+      <text x="10"  y="33" fill="#0BBDC6" font-size="8.5" font-family="monospace">1</text>
+      <text x="38"  y="33" fill="#0BBDC6" font-size="8.5" font-family="monospace">2</text>
+      <text x="66"  y="33" fill="#0BBDC6" font-size="8.5" font-family="monospace">3</text>
+      <text x="94"  y="33" fill="#0BBDC6" font-size="8.5" font-family="monospace">4</text>
+      <text x="122" y="33" fill="#0BBDC6" font-size="8.5" font-family="monospace">5</text>
+      <text x="150" y="33" fill="#0BBDC6" font-size="8.5" font-family="monospace">6</text>
+    </g>
+  </svg>
+</div>
+
+<!-- Dotted grids -->
+<div class="dc dc-gtr"></div>
+<div class="dc dc-gbl"></div>
+
+<!-- Bezier arc -->
+<div class="dc dc-arc">
+  <svg width="100" height="100" viewBox="0 0 100 100" fill="none" opacity=".30">
+    <path d="M8 92 Q52 7 92 50" stroke="#0BBDC6" stroke-width="2.6" fill="none" stroke-dasharray="7 5"/>
+    <circle cx="8"  cy="92" r="6" fill="white" stroke="#0BBDC6" stroke-width="2.2"/>
+    <circle cx="92" cy="50" r="6" fill="white" stroke="#0BBDC6" stroke-width="2.2"/>
+    <circle cx="52" cy="7"  r="4.5" fill="#0BBDC6" opacity=".5"/>
+  </svg>
+</div>
+
+<!-- Image card -->
+<div class="dc dc-img" style="transform:rotate(5deg)">
+  <svg width="72" height="72" viewBox="0 0 72 72" fill="none" opacity=".50">
+    <rect x="1" y="1" width="70" height="70" rx="11" fill="white" stroke="#F26953" stroke-width="1.8"/>
+    <rect x="8" y="8" width="56" height="35" rx="6" fill="rgba(242,105,83,.13)"/>
+    <path d="M8 35L23 22L34 31L49 16L64 35" stroke="#F26953" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="23" cy="21" r="6" fill="rgba(242,105,83,.36)"/>
+    <rect x="8"  y="47" width="56" height="7" rx="3.5" fill="rgba(11,189,198,.28)"/>
+    <rect x="8"  y="57" width="38" height="7" rx="3.5" fill="rgba(11,189,198,.18)"/>
+  </svg>
+</div>
+
+<!-- Cursor -->
+<div class="dc dc-cur">
+  <svg width="28" height="34" viewBox="0 0 28 34" fill="#F26953" opacity=".35">
+    <path d="M2 2L2 25L9 19L13 28L16 27L12 18H23L2 2Z"/>
+  </svg>
+</div>
+
+<!-- Open circles -->
+<div class="dc dc-cTL">
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="14" stroke="#F26953" stroke-width="1.8" opacity=".26"/>
+  </svg>
+</div>
+<div class="dc dc-cTR">
+  <svg width="25" height="25" viewBox="0 0 25 25" fill="none">
+    <circle cx="12.5" cy="12.5" r="10.5" stroke="#0BBDC6" stroke-width="1.8" opacity=".28"/>
+  </svg>
+</div>
+
+<!-- Plus signs -->
+<div class="dc dc-plus" style="top:8%;left:42%">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="#0BBDC6" opacity=".40"><rect x="7" y="0" width="4" height="18" rx="2"/><rect x="0" y="7" width="18" height="4" rx="2"/></svg>
+</div>
+<div class="dc dc-plus" style="top:5.5%;right:10.5%;animation-delay:.9s">
+  <svg width="16" height="16" viewBox="0 0 18 18" fill="#F26953" opacity=".36"><rect x="7" y="0" width="4" height="18" rx="2"/><rect x="0" y="7" width="18" height="4" rx="2"/></svg>
+</div>
+<div class="dc dc-plus" style="bottom:17%;right:27%;animation-delay:1.8s">
+  <svg width="14" height="14" viewBox="0 0 18 18" fill="#0BBDC6" opacity=".33"><rect x="7" y="0" width="4" height="18" rx="2"/><rect x="0" y="7" width="18" height="4" rx="2"/></svg>
+</div>
+
+<!-- Sparkles -->
+<div class="dc dc-sp" style="top:22%;left:7%">
+  <svg width="14" height="14" viewBox="0 0 20 20" fill="#F26953"><path d="M10 0L11.76 8.24L20 10L11.76 11.76L10 20L8.24 11.76L0 10L8.24 8.24Z"/></svg>
+</div>
+<div class="dc dc-sp" style="top:54%;right:4%;animation-delay:1.4s">
+  <svg width="14" height="14" viewBox="0 0 20 20" fill="#0BBDC6"><path d="M10 0L11.76 8.24L20 10L11.76 11.76L10 20L8.24 11.76L0 10L8.24 8.24Z"/></svg>
+</div>
+<div class="dc dc-sp" style="bottom:27%;left:40%;animation-delay:2.2s">
+  <svg width="12" height="12" viewBox="0 0 20 20" fill="#F26953"><path d="M10 0L11.76 8.24L20 10L11.76 11.76L10 20L8.24 11.76L0 10L8.24 8.24Z"/></svg>
+</div>
+<div class="dc dc-sp" style="top:11%;left:27%;animation-delay:.7s">
+  <svg width="12" height="12" viewBox="0 0 20 20" fill="#0BBDC6"><path d="M10 0L11.76 8.24L20 10L11.76 11.76L10 20L8.24 11.76L0 10L8.24 8.24Z"/></svg>
+</div>
+
+</div><!-- /decors -->
+
+<!-- ══════════════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════════════ -->
+<div class="inner" id="inner">
+
+  <header class="hdr">
+    <div class="eyebrow">
+      <span class="eye-d"></span>
+      <span class="eye-t">My Arsenal</span>
+      <span class="eye-d"></span>
+    </div>
+    <h2 class="h2">
+      <span class="h2-blk">Creative&nbsp;</span><span class="h2-cyn">Toolkit</span>
+    </h2>
+    <div class="uline"></div>
+    <p class="sub">The software, tools, and AI that power my creative process —<br>from first concept to final pixel.</p>
+  </header>
+
+  <div class="scene">
+    <div class="grid" id="grid">
+
+<!-- ══════ DESIGN ══════ -->
+<div class="card" data-a="c" data-delay="80">
+  <div class="card-shine"></div>
+  <div class="ch">
+    <div class="pill" data-a="c">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F26953" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+    </div>
+    <div class="clr"><span class="cl" data-a="c">DESIGN</span><div class="cdiv" data-a="c"></div><div class="cdot" data-a="c"></div></div>
+  </div>
+  <div class="tools">
+    <div class="tool" data-a="c" data-delay="170"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#001E36"/><text x="26" y="35" text-anchor="middle" fill="#31A8FF" font-size="20" font-weight="900" font-family="Arial">Ps</text></svg></div></div><span class="tlbl">Photoshop</span></div>
+    <div class="tool" data-a="c" data-delay="220"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#FF9A00"/><text x="26" y="35" text-anchor="middle" fill="#330000" font-size="20" font-weight="900" font-family="Arial">Ai</text></svg></div></div><span class="tlbl">Illustrator</span></div>
+    <div class="tool" data-a="c" data-delay="270"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#1E1E1E"/><g transform="translate(14,9)"><rect x="0" y="0" width="12" height="12" rx="3" fill="#F24E1E"/><rect x="12" y="0" width="12" height="12" rx="3" fill="#FF7262"/><rect x="0" y="12" width="12" height="12" rx="3" fill="#A259FF"/><circle cx="18" cy="18" r="6" fill="#1ABCFE"/><rect x="0" y="24" width="12" height="12" rx="3" fill="#0ACF83"/></g></svg></div></div><span class="tlbl">Figma</span></div>
+    <div class="tool" data-a="c" data-delay="320"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#111"/><defs><linearGradient id="pg"><stop offset="0%" stop-color="#7B61FF"/><stop offset="100%" stop-color="#00C2CB"/></linearGradient></defs><path d="M26 11C18 11 12 17 12 24C12 29.5 15.5 33 19 36L19 41L26 38L33 41L33 36C36.5 33 40 29.5 40 24C40 17 34 11 26 11Z" fill="url(#pg)"/><ellipse cx="22.5" cy="25" rx="2.5" ry="3" fill="white"/><ellipse cx="29.5" cy="25" rx="2.5" ry="3" fill="white"/></svg></div></div><span class="tlbl">Procreate</span></div>
+    <div class="tool" data-a="c" data-delay="370"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#7D2AE8"/><text x="26" y="36" text-anchor="middle" fill="white" font-size="28" font-weight="900" font-family="Georgia">C</text><circle cx="39" cy="13" r="5" fill="#FF7262"/></svg></div></div><span class="tlbl">Canva</span></div>
+    <div class="tool" data-a="c" data-delay="420"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#001E36"/><text x="26" y="35" text-anchor="middle" fill="#31A8FF" font-size="20" font-weight="900" font-family="Arial">Lr</text></svg></div></div><span class="tlbl">Lightroom</span></div>
+  </div>
+</div>
+
+<!-- ══════ AI TOOLS ══════ -->
+<div class="card" data-a="t" data-delay="160">
+  <div class="card-shine"></div>
+  <div class="ch">
+    <div class="pill" data-a="t">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0BBDC6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="#0BBDC6" stroke="none"/></svg>
+    </div>
+    <div class="clr"><span class="cl" data-a="t">AI TOOLS</span><div class="cdiv" data-a="t"></div><div class="cdot" data-a="t"></div></div>
+  </div>
+  <div class="tools">
+    <div class="tool" data-a="t" data-delay="240"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#10A37F"/><path d="M26 11C20 11 15 16 15 22C15 24.5 15.8 27 17 28.8L15 40L25.5 37.5C26 37.7 26 37.7 26 37.7C32 37.7 37 32.5 37 26.5C37 20.5 32 11 26 11Z" fill="white" fill-opacity=".9"/><circle cx="21" cy="25" r="2.5" fill="#10A37F"/><circle cx="26" cy="25" r="2.5" fill="#10A37F"/><circle cx="31" cy="25" r="2.5" fill="#10A37F"/></svg></div></div><span class="tlbl">ChatGPT</span></div>
+    <div class="tool" data-a="t" data-delay="290"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#D97757"/><line x1="26" y1="26" x2="39" y2="26" stroke="white" stroke-width="2.8" stroke-linecap="round"/><line x1="26" y1="26" x2="35.26" y2="32.5" stroke="white" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><line x1="26" y1="26" x2="26" y2="39" stroke="white" stroke-width="2.8" stroke-linecap="round"/><line x1="26" y1="26" x2="19.74" y2="35.5" stroke="white" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><line x1="26" y1="26" x2="13" y2="26" stroke="white" stroke-width="2.8" stroke-linecap="round"/><line x1="26" y1="26" x2="16.74" y2="19.5" stroke="white" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><line x1="26" y1="26" x2="26" y2="13" stroke="white" stroke-width="2.8" stroke-linecap="round"/><line x1="26" y1="26" x2="32.26" y2="16.5" stroke="white" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="26" cy="26" r="4" fill="white"/></svg></div></div><span class="tlbl">Claude</span></div>
+    <div class="tool" data-a="t" data-delay="340"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="white" stroke="#e5e7eb" stroke-width="1"/><defs><linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9C27B0"/><stop offset="100%" stop-color="#F44336"/></linearGradient></defs><path d="M26 9C26 9 28 19 38 22C28 25 26 35 26 35C26 35 24 25 14 22C24 19 26 9 26 9Z" fill="url(#gg)"/><path d="M26 31C26 31 27.3 36.2 31 37.5C27.3 38.8 26 44 26 44C26 44 24.7 38.8 21 37.5C24.7 36.2 26 31 26 31Z" fill="url(#gg)" opacity=".65"/></svg></div></div><span class="tlbl">Gemini</span></div>
+    <div class="tool" data-a="t" data-delay="390"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#EA1601"/><text x="26" y="35" text-anchor="middle" fill="white" font-size="22" font-weight="900" font-family="Georgia">Fi</text><circle cx="39" cy="14" r="4.5" fill="#FF7262" opacity=".9"/></svg></div></div><span class="tlbl">Adobe Firefly</span></div>
+    <div class="tool" data-a="t" data-delay="440"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#1273EB"/><path d="M16 36V16H27C31.8 16 36 19.2 36 24C36 28.8 31.8 32 27 32H22V36Z" fill="white"/><circle cx="37" cy="32" r="6" fill="#FF7262"/></svg></div></div><span class="tlbl">Freepik AI</span></div>
+  </div>
+</div>
+
+<!-- ══════ MOTION ══════ -->
+<div class="card" data-a="c" data-delay="260">
+  <div class="card-shine"></div>
+  <div class="ch">
+    <div class="pill" data-a="c">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F26953" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M17 7h5M2 17h5M17 17h5"/></svg>
+    </div>
+    <div class="clr"><span class="cl" data-a="c">MOTION</span><div class="cdiv" data-a="c"></div><div class="cdot" data-a="c"></div></div>
+  </div>
+  <div class="tools">
+    <div class="tool" data-a="c" data-delay="350"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#00005B"/><text x="26" y="35" text-anchor="middle" fill="#9999FF" font-size="20" font-weight="900" font-family="Arial">Ae</text></svg></div></div><span class="tlbl">After Effects</span></div>
+    <div class="tool" data-a="c" data-delay="400"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#00005B"/><text x="26" y="35" text-anchor="middle" fill="#E77BFF" font-size="20" font-weight="900" font-family="Arial">Pr</text></svg></div></div><span class="tlbl">Premiere Pro</span></div>
+  </div>
+</div>
+
+<!-- ══════ 3D ══════ -->
+<div class="card" data-a="t" data-delay="340">
+  <div class="card-shine"></div>
+  <div class="ch">
+    <div class="pill" data-a="t">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0BBDC6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+    </div>
+    <div class="clr"><span class="cl" data-a="t">3D</span><div class="cdiv" data-a="t"></div><div class="cdot" data-a="t"></div></div>
+  </div>
+  <div class="tools">
+    <div class="tool" data-a="t" data-delay="440"><div class="tile-wrap"><div class="tile-ring"></div><div class="tile"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" rx="11" fill="#1A1A2E"/><path d="M15 39L15 17L22 28L29 17L35 28L29 39" stroke="#00BCD4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="35" cy="14" r="5" fill="#7B61FF"/></svg></div></div><span class="tlbl">Autodesk Maya</span></div>
+  </div>
+</div>
+
+    </div><!-- /grid -->
+  </div><!-- /scene -->
+</div><!-- /inner -->
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     JAVASCRIPT — Spring Physics + Parallax + Scroll Reveal
+══════════════════════════════════════════════════════ -->
+<script>
+/* ── Spring system ── */
+class Spring{
+  constructor(stiffness=180,damping=22){
+    this.stiffness=stiffness; this.damping=damping;
+    this.value=0; this.target=0; this.velocity=0;
+  }
+  update(dt=1/60){
+    const f = -this.stiffness*(this.value-this.target) - this.damping*this.velocity;
+    this.velocity += f*dt;
+    this.value    += this.velocity*dt;
+    return this.value;
+  }
+  get done(){return Math.abs(this.value-this.target)<.0015 && Math.abs(this.velocity)<.001}
+}
+
+/* ── Global parallax ── */
+const blobs  = document.getElementById('blobs');
+const decors = document.getElementById('decors');
+const inner  = document.getElementById('inner');
+
+let mx=0,my=0,cx=0,cy=0;
+const W=()=>window.innerWidth, H=()=>window.innerHeight;
+
+document.addEventListener('mousemove',e=>{
+  mx = (e.clientX/W()-.5)*2;  // -1 to 1
+  my = (e.clientY/H()-.5)*2;
+});
+
+let raf;
+function parallaxLoop(){
+  cx += (mx-cx)*.055;
+  cy += (my-cy)*.055;
+  // layer 1 — blobs: very slow, large
+  blobs.style.transform  = `translate3d(${cx*18}px,${cy*12}px,0)`;
+  // layer 2 — decors: medium
+  decors.style.transform = `translate3d(${cx*10}px,${cy*7}px,0)`;
+  // layer 3 — content: subtle counter-parallax
+  inner.style.transform  = `translate3d(${cx*-4}px,${cy*-3}px,0)`;
+  raf = requestAnimationFrame(parallaxLoop);
+}
+parallaxLoop();
+
+/* ── Card 3D spring tilt ── */
+const CARDS = [...document.querySelectorAll('.card')];
+const springs = new Map();
+CARDS.forEach(card=>{
+  const sX=new Spring(160,20), sY=new Spring(160,20), sZ=new Spring(200,24);
+  sZ.target=0;
+  springs.set(card,{sX,sY,sZ,active:false,rId:null});
+});
+
+function animCard(card){
+  const s=springs.get(card);
+  const rX=s.sX.update(); const rY=s.sY.update(); const sZ=s.sZ.update();
+  card.style.transform=`perspective(1400px) rotateX(${rX}deg) rotateY(${rY}deg) scale(${1+sZ*0.012}) translateZ(${sZ*3}px)`;
+  if(!s.done||s.active){ s.rId=requestAnimationFrame(()=>animCard(card)); }
+}
+
+CARDS.forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const s=springs.get(card);
+    const r=card.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)/(r.width/2);
+    const dy=(e.clientY-r.top-r.height/2)/(r.height/2);
+    s.sX.target=-dy*7; s.sY.target=dx*7; s.sZ.target=1;
+    s.active=true;
+    if(!s.rId) animCard(card);
+  });
+  card.addEventListener('mouseleave',()=>{
+    const s=springs.get(card);
+    s.sX.target=0; s.sY.target=0; s.sZ.target=0;
+    s.active=false;
+    if(!s.rId) animCard(card);
+  });
+});
+
+/* ── Tile magnetic lift ── */
+document.querySelectorAll('.tool').forEach(tool=>{
+  const tX=new Spring(240,22), tY=new Spring(240,22);
+  let rId=null, active=false;
+  function loop(){
+    const x=tX.update(), y=tY.update();
+    tool.style.transform=`translate3d(${x}px,${y-6}px,0) scale(${active?1.1:1})`;
+    const done=!active && Math.abs(x)<.01 && Math.abs(y)<.01;
+    rId=done?null:requestAnimationFrame(loop);
+  }
+  tool.addEventListener('mousemove',e=>{
+    const r=tool.getBoundingClientRect();
+    tX.target=(e.clientX-r.left-r.width/2)*.22;
+    tY.target=(e.clientY-r.top-r.height/2)*.22;
+    if(!active){active=true;}
+    if(!rId) loop();
+  });
+  tool.addEventListener('mouseleave',()=>{
+    tX.target=0; tY.target=0; active=false;
+    tool.style.transform='';
+    rId=null;
+  });
+});
+
+/* ── Scroll reveal ── */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target, d=parseInt(el.dataset.delay||0);
+    setTimeout(()=>el.classList.add('on'), d);
+    io.unobserve(el);
+  });
+},{threshold:.10,rootMargin:'-20px'});
+document.querySelectorAll('.card,.tool').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

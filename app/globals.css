@@ -99,6 +99,16 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    cursor: auto;
+  }
+
+  /* Force default system cursor everywhere — custom cursor removed */
+  *, *::before, *::after {
+    cursor: inherit;
+  }
+
+  a, button, [role="button"], select, label {
+    cursor: pointer;
   }
 
   /* Custom scrollbar */
@@ -174,12 +184,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  /* Custom cursor hide default on desktop */
-  @media (pointer: fine) {
-    * {
-      cursor: none !important;
-    }
-  }
+
 
   /* Magnetic button base */
   .magnetic-btn {

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Quote, Sparkles, Pencil, MousePointer } from "lucide-react";
@@ -37,8 +36,6 @@ function SignatureSVG() {
 }
 
 export default function About() {
-  const [imageError, setImageError] = useState(false);
-
   return (
     <section
       id="about"
@@ -124,9 +121,9 @@ export default function About() {
       </motion.div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-12 lg:gap-16 items-center">
           
-          {/* Left Column: Photo Area */}
+          {/* Left Column: Character Illustration */}
           <motion.div
             variants={fadeLeft}
             initial="hidden"
@@ -134,48 +131,39 @@ export default function About() {
             viewport={{ once: true }}
             className="relative flex flex-col items-center justify-center lg:sticky lg:top-24"
           >
-            {/* Circular Photo Frame Container */}
-            <motion.div 
-              className="relative w-72 h-72 md:w-80 md:h-80 lg:w-[350px] lg:h-[350px] flex items-center justify-center"
-              whileHover={{ scale: 1.03 }}
-              animate={{ y: [-6, 6, -6] }}
+            {/* Soft radial glow behind illustration */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(ellipse 72% 60% at 50% 68%, rgba(242,105,83,0.10) 0%, rgba(11,189,198,0.08) 55%, transparent 100%)",
+              }}
+            />
+
+            {/* Character Illustration */}
+            <motion.div
+              className="relative w-full max-w-[580px] md:max-w-[640px] lg:max-w-none"
+              animate={{ y: [-10, 10, -10] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              whileHover={{ scale: 1.025 }}
             >
-              {/* Double outlines with floating rotation */}
-              <motion.div
-                className="absolute inset-0 rounded-full border-2 border-dashed border-coral-500/40"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+              <Image
+                src="/drushti-character-white.png"
+                alt="Drushti Morye — Graphic Designer & Illustrator"
+                width={720}
+                height={610}
+                className="w-full h-auto object-contain"
+                style={{
+                  filter:
+                    "drop-shadow(0 24px 48px rgba(242,105,83,0.18)) drop-shadow(0 8px 20px rgba(11,189,198,0.12))",
+                }}
+                priority
               />
-              <motion.div
-                className="absolute inset-3 rounded-full border-2 border-cyan-500/30"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              />
-              
-              {/* Photo circle frame */}
-              <div className="absolute inset-6 rounded-full overflow-hidden bg-white shadow-[0_15px_45px_rgba(0,0,0,0.08)] border-4 border-white">
-                <Image
-                  src="/drushti-photo.jpg"
-                  alt="Drushti Morye"
-                  fill
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                  onError={() => setImageError(true)}
-                  style={{ display: imageError ? 'none' : 'block' }}
-                />
-                
-                {imageError && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-coral-50 via-white to-cyan-50 flex flex-col items-center justify-center text-center p-6 select-none">
-                    <span className="text-6xl font-black font-raleway tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-coral-500 to-cyan-500">DM</span>
-                    <span className="text-xs font-bold font-raleway text-gray-400 mt-2 uppercase tracking-widest">Vision Through Art</span>
-                  </div>
-                )}
-              </div>
             </motion.div>
 
             {/* Signature */}
             <motion.div
-              className="mt-8 flex flex-col items-center gap-1.5"
+              className="mt-2 flex flex-col items-center gap-1.5"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -200,7 +188,8 @@ export default function About() {
                 THE PERSON BEHIND THE PIXELS
               </span>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black font-raleway leading-tight text-black">
-                Who Am I? <span className="text-coral-500 block sm:inline">A Designer.</span>
+                Who Am I?<br />
+                <span className="text-coral-500">A Designer.</span>
               </h2>
               <h3 className="text-xl md:text-2xl font-bold font-raleway text-gray-500">
                 What Do I Want? <span className="text-cyan-500">Good Coffee. ☕</span>
@@ -244,24 +233,7 @@ export default function About() {
               </p>
             </motion.div>
 
-            {/* Skill Tags */}
-            <motion.div 
-              variants={staggerContainer}
-              className="flex flex-wrap gap-3 pt-4 justify-center lg:justify-start"
-            >
-              {[
-                "Branding", "Typography", "Illustration", "UI Design", 
-                "Packaging", "Creative Direction", "Visual Storytelling"
-              ].map((skill) => (
-                <motion.span
-                  key={skill}
-                  variants={fadeUp}
-                  className="bg-white border-2 border-black text-black text-xs md:text-sm font-black px-5 py-2.5 rounded-full hover:bg-coral-500 hover:text-white hover:border-coral-500 transition-all duration-300 shadow-sm cursor-default select-none inline-block"
-                >
-                  {skill}
-                </motion.span>
-              ))}
-            </motion.div>
+
           </motion.div>
 
         </div>

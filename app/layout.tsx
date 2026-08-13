@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Quicksand, Raleway } from "next/font/google";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
-import CustomCursor from "@/components/ui/CustomCursor";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 
 const quicksand = Quicksand({
@@ -88,7 +87,6 @@ export default function RootLayout({
     <html lang="en" className={`${quicksand.variable} ${raleway.variable}`}>
       <body className={`${quicksand.className} antialiased bg-white text-black overflow-x-hidden`}>
         <SmoothScrollProvider>
-          <CustomCursor />
           <ScrollProgress />
           {children}
         </SmoothScrollProvider>
